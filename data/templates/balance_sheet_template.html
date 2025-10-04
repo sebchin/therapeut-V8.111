@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Bilan Comptable {{ year }}</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            color: #333;
+        }
+        .container { 
+            max-width: 900px; 
+            margin: auto; 
+        }
+        h1 { 
+            text-align: center; 
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .sections {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .section {
+            flex: 1;
+        }
+        h2 { 
+            color: #2c3e50;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 5px;
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 10px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        th, td { 
+            border: 1px solid #ddd; 
+            padding: 10px; 
+            text-align: left; 
+        }
+        th { 
+            background-color: #f8f9fa; 
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .total { 
+            font-weight: bold; 
+            background-color: #e8f4f8;
+        }
+        .amount {
+            text-align: right;
+        }
+        .positive {
+            color: #27ae60;
+        }
+        .negative {
+            color: #e74c3c;
+        }
+        .header-info {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #7f8c8d;
+        }
+        .equity-section {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bilan Comptable {{ year }}</h1>
+        
+        <div class="header-info">
+            <p>Au 31 décembre {{ year }}</p>
+            <p>Régime : Micro-entreprise (Auto-entrepreneur)</p>
+        </div>
+        
+        <div class="sections">
+            <div class="section">
+                <h2>ACTIF</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Catégorie</th>
+                            <th class="amount">Montant (€)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Trésorerie</td>
+                            <td class="amount positive">{{ "%.2f"|format(assets.cash) }}</td>
+                        </tr>
+                        <tr>
+                            <td>Créances clients</td>
+                            <td class="amount positive">{{ "%.2f"|format(assets.receivables) }}</td>
+                        </tr>
+                        <tr>
+                            <td>Immobilisations</td>
+                            <td class="amount positive">{{ "%.2f"|format(assets.fixed_assets) }}</td>
+                        </tr>
+                        <tr class="total">
+                            <td><strong>TOTAL ACTIF</strong></td>
+                            <td class="amount positive">{{ "%.2f"|format(assets.total) }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="section">
+                <h2>PASSIF</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Catégorie</th>
+                            <th class="amount">Montant (€)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Cotisations URSSAF dues</td>
+                            <td class="amount negative">{{ "%.2f"|format(liabilities.social_contributions) }}</td>
+                        </tr>
+                        <tr>
+                            <td>Dettes fournisseurs</td>
+                            <td class="amount negative">{{ "%.2f"|format(liabilities.supplier_debts) }}</td>
+                        </tr>
+                        <tr class="total">
+                            <td><strong>Total dettes</strong></td>
+                            <td class="amount negative">{{ "%.2f"|format(liabilities.total) }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="equity-section">
+            <h3>Capitaux Propres</h3>
+            <table>
+                <tr class="total">
+                    <td><strong>Résultat de l'exercice</strong></td>
+                    <td class="amount {% if liabilities.equity >= 0 %}positive{% else %}negative{% endif %}">
+                        {{ "%.2f"|format(liabilities.equity) }}
+                    </td>
+                </tr>
+            </table>
+        </div>
+        
+        <div style="margin-top: 30px; padding: 15px; background-color: #f8f9fa; border-left: 4px solid #3498db;">
+            <h3>Analyse Financière</h3>
+            <p><strong>Actif total :</strong> {{ "%.2f"|format(assets.total) }} €</p>
+            <p><strong>Dettes totales :</strong> {{ "%.2f"|format(liabilities.total) }} €</p>
+            <p><strong>Capitaux propres :</strong> 
+                <span class="{% if liabilities.equity >= 0 %}positive{% else %}negative{% endif %}">
+                    {{ "%.2f"|format(liabilities.equity) }} €
+                </span>
+            </p>
+            {% if assets.total > 0 %}
+            <p><strong>Ratio d'endettement :</strong> 
+                {{ "%.1f"|format((liabilities.total / assets.total) * 100) }}%
+            </p>
+            {% endif %}
+        </div>
+        
+        <div style="margin-top: 20px; text-align: center; color: #7f8c8d; font-size: 12px;">
+            <p>Document généré le {{ "now"|strftime("%d/%m/%Y à %H:%M") }}</p>
+        </div>
+    </div>
+</body>
+</html>

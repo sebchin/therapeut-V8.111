@@ -1,0 +1,17 @@
+PyQt5>=5.15.0
+matplotlib>=3.5.0
+reportlab>=3.6.0
+Jinja2>=3.1.0
+cryptography>=3.4.0
+python-docx>=0.8.11
+psutil>=5.8.0
+
+# Dépendances pour le packaging
+pyinstaller>=5.0.0
+py2app>=0.28.0; sys_platform == "darwin"
+cx_Freeze>=6.0.0
+dmgbuild>=1.6.0; sys_platform == "darwin"
+
+# Dépendances optionnelles
+openpyxl>=3.0.0
+xlsxwriter>=3.0.0

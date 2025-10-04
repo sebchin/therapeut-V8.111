@@ -1,0 +1,91 @@
+{
+    "test_id": "personality_typology_mbti_inspired_v1",
+    "test_name": "Indicateur Typologique (inspiré MBTI)",
+    "version": "1.0",
+    "description": "Explore les préférences personnelles sur quatre dimensions pour aider à identifier un type de personnalité.",
+    "instructions": "Pour chaque question, choisissez l'option (a ou b) qui vous décrit le mieux la plupart du temps.",
+    "domain": "Typologie (Jung)",
+    "test_type": "typology_forced_choice",
+    "result_metadata": {
+        "dichotomies": [
+            {"id": "EI", "name": "Énergie", "poles": {"E": "Extraversion", "I": "Introversion"}},
+            {"id": "SN", "name": "Information", "poles": {"S": "Sensation", "N": "Intuition"}},
+            {"id": "TF", "name": "Décision", "poles": {"T": "Pensée (Thinking)", "F": "Sentiment (Feeling)"}},
+            {"id": "JP", "name": "Style de vie", "poles": {"J": "Jugement", "P": "Perception"}}
+        ]
+    },
+    "questions": [
+        {
+            "question_id": "mbti_q1",
+            "text": "Après une semaine chargée, pour vous ressourcer, vous préférez :",
+            "question_type": "multiple_choice_single",
+            "options": [
+                {"option_id": "q1a", "text": "Une soirée animée avec beaucoup de monde.", "score_impact": {"dichotomy_id": "EI", "pole": "E"}},
+                {"option_id": "q1b", "text": "Une soirée tranquille avec un livre ou un film.", "score_impact": {"dichotomy_id": "EI", "pole": "I"}}
+            ]
+        },
+        {
+            "question_id": "mbti_q2",
+            "text": "Vous êtes plus intéressé(e) par :",
+            "question_type": "multiple_choice_single",
+            "options": [
+                {"option_id": "q2a", "text": "Les faits concrets et les réalités du présent.", "score_impact": {"dichotomy_id": "SN", "pole": "S"}},
+                {"option_id": "q2b", "text": "Les possibilités futures et les concepts.", "score_impact": {"dichotomy_id": "SN", "pole": "N"}}
+            ]
+        },
+        {
+            "question_id": "mbti_q3",
+            "text": "Lorsque vous prenez une décision, vous vous basez principalement sur :",
+            "question_type": "multiple_choice_single",
+            "options": [
+                {"option_id": "q3a", "text": "L'analyse logique et les principes objectifs.", "score_impact": {"dichotomy_id": "TF", "pole": "T"}},
+                {"option_id": "q3b", "text": "Les valeurs personnelles et l'impact sur les autres.", "score_impact": {"dichotomy_id": "TF", "pole": "F"}}
+            ]
+        },
+        {
+            "question_id": "mbti_q4",
+            "text": "Dans votre vie de tous les jours, vous préférez :",
+            "question_type": "multiple_choice_single",
+            "options": [
+                {"option_id": "q4a", "text": "Avoir un plan clair et une structure organisée.", "score_impact": {"dichotomy_id": "JP", "pole": "J"}},
+                {"option_id": "q4b", "text": "Garder vos options ouvertes et être spontané(e).", "score_impact": {"dichotomy_id": "JP", "pole": "P"}}
+            ]
+        },
+        {
+            "question_id": "mbti_q5",
+            "text": "En groupe, vous avez tendance à :",
+            "question_type": "multiple_choice_single",
+            "options": [
+                {"option_id": "q5a", "text": "Parler facilement et interagir avec beaucoup de monde.", "score_impact": {"dichotomy_id": "EI", "pole": "E"}},
+                {"option_id": "q5b", "text": "Écouter davantage et interagir avec un petit groupe.", "score_impact": {"dichotomy_id": "EI", "pole": "I"}}
+            ]
+        },
+        {
+            "question_id": "mbti_q6",
+            "text": "Vous faites plus confiance à :",
+            "question_type": "multiple_choice_single",
+            "options": [
+                {"option_id": "q6a", "text": "Votre expérience pratique et le bon sens.", "score_impact": {"dichotomy_id": "SN", "pole": "S"}},
+                {"option_id": "q6b", "text": "Votre intuition et vos inspirations.", "score_impact": {"dichotomy_id": "SN", "pole": "N"}}
+            ]
+        },
+        {
+            "question_id": "mbti_q7",
+            "text": "Il est plus important pour vous d'être :",
+            "question_type": "multiple_choice_single",
+            "options": [
+                {"option_id": "q7a", "text": "Juste et impartial(e).", "score_impact": {"dichotomy_id": "TF", "pole": "T"}},
+                {"option_id": "q7b", "text": "Compréhensif(ve) et empathique.", "score_impact": {"dichotomy_id": "TF", "pole": "F"}}
+            ]
+        },
+        {
+            "question_id": "mbti_q8",
+            "text": "Vous préférez que les choses soient :",
+            "question_type": "multiple_choice_single",
+            "options": [
+                {"option_id": "q8a", "text": "Décidées et réglées.", "score_impact": {"dichotomy_id": "JP", "pole": "J"}},
+                {"option_id": "q8b", "text": "Flexibles et ouvertes au changement.", "score_impact": {"dichotomy_id": "JP", "pole": "P"}}
+            ]
+        }
+    ]
+}

@@ -1,0 +1,61 @@
+{
+    "test_id": "schwartz_values_v1",
+    "test_name": "Test des Valeurs (Schwartz)",
+    "version": "1.0",
+    "description": "Ce questionnaire vise à évaluer l'importance que vous accordez à différentes valeurs personnelles.",
+    "instructions": "Pour chaque affirmation, utilisez le curseur pour indiquer à quel point la personne décrite vous ressemble.",
+    "domain": "Valeurs Personnelles",
+    "test_type": "scored_questionnaire",
+    "result_metadata": {
+        "value_descriptions": {
+            "Universalisme-préoccupation": "Égalité, justice et protection des faibles dans la société",
+            "Autodétermination de la pensée": "Liberté de cultiver ses propres idées et capacités",
+            "Stimulation": "Excitation, nouveauté et changement",
+            "Hédonisme": "Besoin de plaisir ou de gratification sensuelle personnelle",
+            "Bienveillance-fiabilité": "Être un membre fiable et digne de confiance du groupe d'appartenance",
+            "Bienveillance-soins": "Prendre soin du bien-être des membres du groupe d'appartenance",
+            "Universalisme-tolérance": "Acceptation et compréhension de ceux qui diffèrent de soi",
+            "Autodétermination des actions": "Liberté de déterminer ses propres actions",
+            "Conformité-interpersonnelle": "Éviter de déranger ou de blesser les autres",
+            "Sécurité-Sociétale": "La sécurité dans la société au sens large",
+            "Tradition": "Maintenir et préserver les traditions culturelles, familiales et/ou religieuses",
+            "Universalisme-nature": "Préservation de l'environnement naturel",
+            "Sécurité-personnelle": "Sécurité de soi et de son entourage proche",
+            "Réussite": "Réussir selon les normes sociales",
+            "Image publique": "Maintenir une bonne image publique de soi",
+            "Humilité": "Reconnaître son insignifiance dans l'ensemble des choses",
+            "Pouvoir-dominance": "Contrôle et dominance sur les gens",
+            "Conformité-règles": "Respect des règles, des lois et des obligations formelles",
+            "Pouvoir-ressources": "Statut social prestigieux, richesse et ressources matérielles"
+        },
+        "schwartz_categories": {
+            "Dépassement de soi": ["Universalisme-préoccupation", "Universalisme-tolérance", "Universalisme-nature", "Bienveillance-fiabilité", "Bienveillance-soins"],
+            "Ouverture au changement": ["Stimulation", "Autodétermination de la pensée", "Autodétermination des actions", "Hédonisme"],
+            "Affirmation de soi": ["Réussite", "Pouvoir-dominance", "Pouvoir-ressources", "Image publique"],
+            "Continuité": ["Tradition", "Conformité-interpersonnelle", "Conformité-règles", "Sécurité-Sociétale", "Sécurité-personnelle", "Humilité"]
+        }
+    },
+    "questions": [
+        { "question_id": "sv_q1", "text": "Il est important que chaque personne dans le monde ait des chances égales dans la vie.", "question_type": "slider", "score_impact": { "category": "Universalisme-préoccupation" } },
+        { "question_id": "sv_q2", "text": "Il est important de protéger les personnes faibles et vulnérables.", "question_type": "slider", "score_impact": { "category": "Universalisme-préoccupation" } },
+        { "question_id": "sv_q3", "text": "Il faut faire preuve de créativité.", "question_type": "slider", "score_impact": { "category": "Autodétermination de la pensée" } },
+        { "question_id": "sv_q4", "text": "Il est important de se forger ses propres opinions et d'avoir des idées originales.", "question_type": "slider", "score_impact": { "category": "Autodétermination de la pensée" } },
+        { "question_id": "sv_q5", "text": "Il est essentiel d'avoir différentes sortes d'activités.", "question_type": "slider", "score_impact": { "category": "Stimulation" } },
+        { "question_id": "sv_q6", "text": "La vie est pleine de surprises et de changements.", "question_type": "slider", "score_impact": { "category": "Stimulation" } },
+        { "question_id": "sv_q7", "text": "Avoir du bon temps est important.", "question_type": "slider", "score_impact": { "category": "Hédonisme" } },
+        { "question_id": "sv_q8", "text": "Profiter des plaisirs de la vie est important.", "question_type": "slider", "score_impact": { "category": "Hédonisme" } },
+        { "question_id": "sv_q9", "text": "C’est important de très bien réussir.", "question_type": "slider", "score_impact": { "category": "Réussite" } },
+        { "question_id": "sv_q10", "text": "Je pense qu'il est important d'être ambitieux.", "question_type": "slider", "score_impact": { "category": "Réussite" } },
+        { "question_id": "sv_q11", "text": "Il est important pour moi d'être la personne la plus influente du groupe.", "question_type": "slider", "score_impact": { "category": "Pouvoir-dominance" } },
+        { "question_id": "sv_q12", "text": "Être riche est important pour moi.", "question_type": "slider", "score_impact": { "category": "Pouvoir-ressources" } },
+        { "question_id": "sv_q13", "text": "j'évite tout ce qui pourrait mettre en danger ma sécurité.", "question_type": "slider", "score_impact": { "category": "Sécurité-personnelle" } },
+        { "question_id": "sv_q14", "text": "L'ordre et la stabilité dans la société sont importants.", "question_type": "slider", "score_impact": { "category": "Sécurité-Sociétale" } },
+        { "question_id": "sv_q15", "text": "Il est important de toujours faire ce que les gens en position d'autorité disent.", "question_type": "slider", "score_impact": { "category": "Conformité-règles" } },
+        { "question_id": "sv_q16", "text": "Il est important pour lui d'éviter de déranger les autres.", "question_type": "slider", "score_impact": { "category": "Conformité-interpersonnelle" } },
+        { "question_id": "sv_q17", "text": "Il est important de maintenir les valeurs ou croyances traditionnelles.", "question_type": "slider", "score_impact": { "category": "Tradition" } },
+        { "question_id": "sv_q18", "text": "Il est très important d'aider les personnes qui nous sont chères.", "question_type": "slider", "score_impact": { "category": "Bienveillance-soins" } },
+        { "question_id": "sv_q19", "text": "Il est important d'être loyal aux personnes de son entourage.", "question_type": "slider", "score_impact": { "category": "Bienveillance-fiabilité" } },
+        { "question_id": "sv_q20", "text": "J'aime écouter les gens qui sont différents de moi.", "question_type": "slider", "score_impact": { "category": "Universalisme-tolérance" } },
+        { "question_id": "sv_q21", "text": "Je suis fermement convaincu que je dois prendre soin de la nature.", "question_type": "slider", "score_impact": { "category": "Universalisme-nature" } }
+    ]
+}

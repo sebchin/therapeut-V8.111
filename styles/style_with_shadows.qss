@@ -1,0 +1,474 @@
+/* Style QSS Amélioré pour Thérapeute V8.1.1 */
+/* Version avec effets d'ombre et espacement corrigé */
+
+/* === STYLES GÉNÉRAUX === */
+QMainWindow {
+    background-color: #F5F5F5;
+    color: #2C3E50;
+}
+
+QWidget {
+    background-color: #FFFFFF;
+    color: #2C3E50;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11px;
+}
+
+/* === BOUTONS AVEC EFFETS D'OMBRE === */
+QPushButton {
+    background-color: #3498DB;
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 12px;
+    min-width: 100px;
+    min-height: 32px;
+    /* Simulation d'ombre avec bordure */
+    border-bottom: 2px solid #2980B9;
+    border-right: 1px solid #2980B9;
+}
+
+QPushButton:hover {
+    background-color: #2980B9;
+    /* Effet de "lift" en réduisant l'ombre */
+    border-bottom: 1px solid #21618C;
+    border-right: 1px solid #21618C;
+    padding-top: 9px;
+    padding-bottom: 11px;
+}
+
+QPushButton:pressed {
+    background-color: #21618C;
+    /* Ombre inversée pour effet enfoncé */
+    border-top: 1px solid #1B4F72;
+    border-left: 1px solid #1B4F72;
+    border-bottom: none;
+    border-right: none;
+    padding-top: 11px;
+    padding-bottom: 9px;
+}
+
+QPushButton:disabled {
+    background-color: #BDC3C7;
+    color: #7F8C8D;
+    border: none;
+}
+
+/* === BOUTONS AVEC CLASSES AMÉLIORÉS === */
+QPushButton[styleClass="primary"] {
+    background-color: #3498DB;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 24px;
+    margin: 4px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 13px;
+    min-width: 120px;
+    min-height: 36px;
+    /* Ombre avec dégradé */
+    border-bottom: 3px solid #2980B9;
+    border-right: 2px solid #2980B9;
+}
+
+QPushButton[styleClass="primary"]:hover {
+    background-color: #2980B9;
+    border-bottom: 2px solid #21618C;
+    border-right: 1px solid #21618C;
+}
+
+QPushButton[styleClass="secondary"] {
+    background-color: #95A5A6;
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 18px;
+    margin: 4px;
+    border-radius: 6px;
+    font-weight: normal;
+    font-size: 12px;
+    min-height: 32px;
+    border-bottom: 2px solid #7F8C8D;
+    border-right: 1px solid #7F8C8D;
+}
+
+QPushButton[styleClass="secondary"]:hover {
+    background-color: #7F8C8D;
+    border-bottom: 1px solid #6C7B7D;
+}
+
+QPushButton[styleClass="success"] {
+    background-color: #27AE60;
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 18px;
+    margin: 4px;
+    border-radius: 6px;
+    font-weight: bold;
+    min-height: 32px;
+    border-bottom: 2px solid #229954;
+    border-right: 1px solid #229954;
+}
+
+QPushButton[styleClass="success"]:hover {
+    background-color: #229954;
+    border-bottom: 1px solid #1E8449;
+}
+
+QPushButton[styleClass="danger"] {
+    background-color: #E74C3C;
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 18px;
+    margin: 4px;
+    border-radius: 6px;
+    font-weight: bold;
+    min-height: 32px;
+    border-bottom: 2px solid #C0392B;
+    border-right: 1px solid #C0392B;
+}
+
+QPushButton[styleClass="danger"]:hover {
+    background-color: #C0392B;
+    border-bottom: 1px solid #A93226;
+}
+
+/* === TABLEAUX AVEC EFFETS D'OMBRE === */
+QTableWidget {
+    background-color: #FFFFFF;
+    border: 1px solid #D5DBDB;
+    border-radius: 8px;
+    gridline-color: #EAEDED;
+    selection-background-color: #EBF5FF;
+    alternate-background-color: #F8F9FA;
+    /* Effet d'ombre simulé */
+    border-bottom: 3px solid #BDC3C7;
+    border-right: 2px solid #BDC3C7;
+    margin: 6px;
+}
+
+QTableWidget::item {
+    padding: 12px 8px;
+    border: none;
+    min-height: 20px;
+}
+
+QTableWidget::item:selected {
+    background-color: #3498DB;
+    color: #FFFFFF;
+}
+
+QHeaderView::section {
+    background-color: #34495E;
+    color: #FFFFFF;
+    padding: 12px 8px;
+    border: none;
+    font-weight: bold;
+    font-size: 12px;
+    min-height: 25px;
+    /* Effet d'ombre pour headers */
+    border-bottom: 2px solid #2C3E50;
+}
+
+/* === ONGLETS AVEC RELIEF === */
+QTabWidget::pane {
+    border: 2px solid #D5DBDB;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    margin-top: 2px;
+    /* Effet d'ombre */
+    border-bottom: 3px solid #BDC3C7;
+    border-right: 2px solid #BDC3C7;
+}
+
+QTabBar::tab {
+    background-color: #ECF0F1;
+    color: #2C3E50;
+    padding: 12px 20px;
+    margin-right: 4px;
+    margin-bottom: 2px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    font-weight: 500;
+    min-width: 80px;
+    /* Ombre légère */
+    border-bottom: 2px solid #D5DBDB;
+}
+
+QTabBar::tab:selected {
+    background-color: #3498DB;
+    color: #FFFFFF;
+    border-bottom: 2px solid #2980B9;
+    margin-bottom: 0px;
+}
+
+QTabBar::tab:hover {
+    background-color: #D6EAF8;
+    border-bottom: 2px solid #AED6F1;
+}
+
+/* === LABELS ET TITRES AMÉLIORÉS === */
+QLabel {
+    color: #2C3E50;
+    font-size: 12px;
+    padding: 4px;
+    margin: 2px;
+    line-height: 1.4;
+}
+
+QLabel[styleClass="title"] {
+    color: #34495E;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 8px 12px;
+    margin: 6px;
+    background-color: #F8F9FA;
+    border-left: 4px solid #3498DB;
+    border-radius: 4px;
+    min-height: 24px;
+}
+
+QLabel[styleClass="subtitle"] {
+    color: #7F8C8D;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 10px;
+    margin: 4px;
+    min-height: 20px;
+}
+
+QLabel[styleClass="section-title"] {
+    color: #34495E;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 15px;
+    margin: 8px 4px;
+    background-color: #FFFFFF;
+    border: 1px solid #D5DBDB;
+    border-radius: 6px;
+    min-height: 22px;
+    /* Effet d'ombre */
+    border-bottom: 2px solid #BDC3C7;
+    border-right: 1px solid #BDC3C7;
+}
+
+/* === CHAMPS DE SAISIE AVEC RELIEF === */
+QLineEdit {
+    background-color: #FFFFFF;
+    border: 2px solid #D5DBDB;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    min-height: 20px;
+    margin: 2px;
+    /* Effet d'ombre interne */
+    border-top: 2px solid #BDC3C7;
+    border-left: 2px solid #BDC3C7;
+}
+
+QLineEdit:focus {
+    border: 2px solid #3498DB;
+    border-top: 2px solid #2980B9;
+    border-left: 2px solid #2980B9;
+}
+
+QTextEdit {
+    background-color: #FFFFFF;
+    border: 2px solid #D5DBDB;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    margin: 2px;
+    /* Effet d'ombre interne */
+    border-top: 2px solid #BDC3C7;
+    border-left: 2px solid #BDC3C7;
+}
+
+QTextEdit:focus {
+    border: 2px solid #3498DB;
+    border-top: 2px solid #2980B9;
+    border-left: 2px solid #2980B9;
+}
+
+/* === GROUPBOX AVEC EFFET DE PROFONDEUR === */
+QGroupBox {
+    color: #34495E;
+    font-weight: bold;
+    font-size: 14px;
+    border: 2px solid #D5DBDB;
+    border-radius: 8px;
+    margin-top: 15px;
+    padding-top: 15px;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-bottom: 8px;
+    background-color: #FFFFFF;
+    /* Effet d'ombre */
+    border-bottom: 3px solid #BDC3C7;
+    border-right: 2px solid #BDC3C7;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 15px;
+    padding: 0 10px 0 10px;
+    background-color: #F8F9FA;
+    border: 1px solid #D5DBDB;
+    border-radius: 4px;
+    min-height: 20px;
+}
+
+/* === CONTENEURS FINANCIERS SPÉCIAUX === */
+QWidget[objectName*="revenue"] {
+    background-color: #FFFFFF;
+    border: 2px solid #27AE60;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 6px;
+    /* Ombre verte */
+    border-bottom: 3px solid #229954;
+    border-right: 2px solid #229954;
+}
+
+QWidget[objectName*="expense"] {
+    background-color: #FFFFFF;
+    border: 2px solid #E74C3C;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 6px;
+    /* Ombre rouge */
+    border-bottom: 3px solid #C0392B;
+    border-right: 2px solid #C0392B;
+}
+
+QWidget[objectName*="benefit"] {
+    background-color: #FFFFFF;
+    border: 2px solid #3498DB;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 6px;
+    /* Ombre bleue */
+    border-bottom: 3px solid #2980B9;
+    border-right: 2px solid #2980B9;
+}
+
+/* === LISTES DÉROULANTES AVEC RELIEF === */
+QComboBox {
+    background-color: #FFFFFF;
+    border: 2px solid #D5DBDB;
+    border-radius: 6px;
+    padding: 8px 12px;
+    min-width: 120px;
+    min-height: 20px;
+    margin: 2px;
+    /* Effet d'ombre */
+    border-bottom: 2px solid #BDC3C7;
+    border-right: 1px solid #BDC3C7;
+}
+
+QComboBox:hover {
+    border: 2px solid #3498DB;
+    border-bottom: 2px solid #2980B9;
+    border-right: 1px solid #2980B9;
+}
+
+/* === BARRE DE STATUT AVEC RELIEF === */
+QStatusBar {
+    background-color: #34495E;
+    color: #FFFFFF;
+    border: none;
+    padding: 8px 12px;
+    font-size: 11px;
+    /* Ombre interne */
+    border-top: 2px solid #2C3E50;
+}
+
+/* === MENUS AVEC EFFETS D'OMBRE === */
+QMenuBar {
+    background-color: #34495E;
+    color: #FFFFFF;
+    padding: 6px;
+    border-bottom: 2px solid #2C3E50;
+}
+
+QMenuBar::item {
+    background-color: transparent;
+    padding: 8px 16px;
+    border-radius: 4px;
+    margin: 2px;
+}
+
+QMenuBar::item:selected {
+    background-color: #3498DB;
+    border-bottom: 2px solid #2980B9;
+}
+
+QMenu {
+    background-color: #FFFFFF;
+    border: 2px solid #D5DBDB;
+    border-radius: 6px;
+    padding: 4px;
+    /* Effet d'ombre pour menus */
+    border-bottom: 3px solid #BDC3C7;
+    border-right: 2px solid #BDC3C7;
+}
+
+QMenu::item {
+    background-color: transparent;
+    padding: 8px 20px;
+    border-radius: 4px;
+    margin: 1px;
+}
+
+QMenu::item:selected {
+    background-color: #3498DB;
+    color: #FFFFFF;
+}
+
+/* === SCROLLBARS AVEC RELIEF === */
+QScrollBar:vertical {
+    background-color: #F8F9FA;
+    width: 14px;
+    border-radius: 7px;
+    border: 1px solid #D5DBDB;
+    margin: 2px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #BDC3C7;
+    border-radius: 6px;
+    min-height: 25px;
+    margin: 1px;
+    /* Effet d'ombre */
+    border-bottom: 2px solid #95A5A6;
+    border-right: 1px solid #95A5A6;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #95A5A6;
+    border-bottom: 1px solid #7F8C8D;
+}
+
+/* === STYLES SPÉCIAUX POUR RÉSOUDRE LES CHEVAUCHEMENTS === */
+QWidget#FinancialDashboard QLabel {
+    padding: 6px 8px;
+    margin: 4px 2px;
+    line-height: 1.5;
+    min-height: 18px;
+}
+
+QWidget#FinancialSummary {
+    padding: 15px;
+    margin: 8px;
+}
+
+QWidget#RevenueSection QLabel,
+QWidget#ExpenseSection QLabel,
+QWidget#BenefitSection QLabel {
+    padding: 8px 12px;
+    margin: 6px 4px;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 22px;
+}

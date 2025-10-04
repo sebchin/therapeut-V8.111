@@ -1,0 +1,395 @@
+/* === STYLES LIVRE DES RECETTES MODERNE === */
+
+/* Widget principal */
+#ModernRevenueBookWidget {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #F8FAFE, stop:1 #FFFFFF);
+    border: none;
+    padding: 0;
+}
+
+/* === HEADER ET STATISTIQUES === */
+#revenueHeaderFrame {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #FFFFFF, stop:1 #F1F5FF);
+    border: 2px solid #E3F2FD;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 15px;
+}
+
+#revenuePageTitle {
+    color: #1565C0;
+    font-size: 26px;
+    font-weight: bold;
+    padding: 10px 0;
+    text-shadow: 1px 1px 2px rgba(21, 101, 192, 0.1);
+}
+
+#revenueStatsContainer {
+    background: transparent;
+}
+
+#revenueStatCard {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #FFFFFF, stop:1 #F8F9FA);
+    border: 2px solid #E9ECEF;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 8px;
+    min-width: 160px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+#revenueStatCard:hover {
+    border-color: #3498DB;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #E3F2FD, stop:1 #F8F9FA);
+    transform: translateY(-2px);
+}
+
+#monthlyRevenue, #yearlyRevenue, #entryCount {
+    color: #27AE60;
+    font-weight: bold;
+    font-size: 18px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+#revenueStatTitle {
+    color: #6C757D;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 5px;
+}
+
+/* === FILTRES === */
+#revenueFiltersGroup {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #FFFFFF, stop:1 #F8F9FA);
+    border: 2px solid #DEE2E6;
+    border-radius: 12px;
+    font-weight: bold;
+    color: #495057;
+    padding: 20px;
+    margin: 10px 0;
+}
+
+#revenueFiltersGroup::title {
+    subcontrol-origin: margin;
+    left: 20px;
+    padding: 0 15px 0 15px;
+    color: #3498DB;
+    font-size: 14px;
+}
+
+/* === CONTRÔLES DE SAISIE === */
+#revenueModernDateEdit {
+    background: #FFFFFF;
+    border: 2px solid #CED4DA;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 14px;
+    color: #495057;
+    min-width: 140px;
+}
+
+#revenueModernDateEdit:focus {
+    border-color: #3498DB;
+    background: #F8F9FA;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+#revenueModernComboBox {
+    background: #FFFFFF;
+    border: 2px solid #CED4DA;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 14px;
+    color: #495057;
+    min-width: 140px;
+}
+
+#revenueModernComboBox:focus {
+    border-color: #3498DB;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+#revenueModernComboBox::drop-down {
+    border: none;
+    width: 35px;
+}
+
+#revenueModernComboBox::down-arrow {
+    image: none;
+    border: 3px solid #6C757D;
+    width: 10px;
+    height: 10px;
+    border-top: none;
+    border-right: none;
+    transform: rotate(-45deg);
+    margin-right: 8px;
+}
+
+#revenueModernSearchInput {
+    background: #FFFFFF;
+    border: 2px solid #CED4DA;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 14px;
+    color: #495057;
+    min-width: 200px;
+}
+
+#revenueModernSearchInput:focus {
+    border-color: #3498DB;
+    background: #F8F9FA;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* === BOUTONS DE FILTRE === */
+#revenueSearchButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #3498DB, stop:1 #2980B9);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 25px;
+    font-weight: bold;
+    font-size: 14px;
+    min-width: 120px;
+}
+
+#revenueSearchButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #2980B9, stop:1 #1F618D);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+#revenueSearchButton:pressed {
+    background: #1F618D;
+    transform: translateY(0px);
+}
+
+#revenueResetButton {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #F8F9FA, stop:1 #E9ECEF);
+    color: #495057;
+    border: 2px solid #DEE2E6;
+    border-radius: 10px;
+    padding: 12px 25px;
+    font-weight: bold;
+    font-size: 14px;
+    min-width: 120px;
+}
+
+#revenueResetButton:hover {
+    background: #E9ECEF;
+    border-color: #ADB5BD;
+    transform: translateY(-1px);
+}
+
+/* === GROUPE TABLEAU === */
+#revenueTableGroup {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #FFFFFF, stop:1 #F8F9FA);
+    border: 2px solid #DEE2E6;
+    border-radius: 12px;
+    font-weight: bold;
+    color: #495057;
+    padding: 20px;
+    margin: 10px 0;
+}
+
+#revenueTableGroup::title {
+    subcontrol-origin: margin;
+    left: 20px;
+    padding: 0 15px 0 15px;
+    color: #3498DB;
+    font-size: 14px;
+}
+
+/* === TABLEAU MODERNE === */
+#modernRevenueTable {
+    background: #FFFFFF;
+    alternate-background-color: #F8F9FA;
+    border: 2px solid #E9ECEF;
+    border-radius: 12px;
+    gridline-color: #DEE2E6;
+    color: #495057;
+    font-size: 13px;
+}
+
+#modernRevenueTable::item {
+    padding: 12px 8px;
+    border: none;
+}
+
+#modernRevenueTable::item:selected {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #3498DB, stop:1 #2980B9);
+    color: white;
+}
+
+#modernRevenueTable::item:hover {
+    background: #E3F2FD;
+}
+
+#modernRevenueTable QHeaderView::section {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #2C3E50, stop:1 #34495E);
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+    padding: 15px 10px;
+    border: 1px solid #1A252F;
+    text-align: center;
+}
+
+#modernRevenueTable QHeaderView::section:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #3498DB, stop:1 #2980B9);
+}
+
+/* === BOUTONS D'ACTION === */
+QPushButton[styleClass="primary"] {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #3498DB, stop:1 #2980B9);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-weight: bold;
+    font-size: 15px;
+    min-width: 140px;
+}
+
+QPushButton[styleClass="primary"]:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #2980B9, stop:1 #1F618D);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.3);
+}
+
+QPushButton[styleClass="primary"]:pressed {
+    background: #1F618D;
+    transform: translateY(0px);
+}
+
+QPushButton[styleClass="secondary"] {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #F8F9FA, stop:1 #E9ECEF);
+    color: #495057;
+    border: 2px solid #DEE2E6;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-weight: bold;
+    font-size: 15px;
+    min-width: 140px;
+}
+
+QPushButton[styleClass="secondary"]:hover {
+    background: #E9ECEF;
+    border-color: #ADB5BD;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+QPushButton[styleClass="danger"] {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #E74C3C, stop:1 #C0392B);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-weight: bold;
+    font-size: 15px;
+    min-width: 140px;
+}
+
+QPushButton[styleClass="danger"]:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #C0392B, stop:1 #A93226);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(231, 76, 60, 0.3);
+}
+
+QPushButton[styleClass="success"] {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #27AE60, stop:1 #229954);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 28px;
+    font-weight: bold;
+    font-size: 15px;
+    min-width: 140px;
+}
+
+QPushButton[styleClass="success"]:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #229954, stop:1 #1E8449);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(39, 174, 96, 0.3);
+}
+
+/* === SCROLLBARS === */
+#modernRevenueTable QScrollBar:vertical {
+    background: #F8F9FA;
+    width: 14px;
+    border-radius: 7px;
+    margin: 0;
+}
+
+#modernRevenueTable QScrollBar::handle:vertical {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #BDC3C7, stop:1 #95A5A6);
+    border-radius: 7px;
+    min-height: 30px;
+}
+
+#modernRevenueTable QScrollBar::handle:vertical:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #3498DB, stop:1 #2980B9);
+}
+
+#modernRevenueTable QScrollBar::add-line:vertical, 
+#modernRevenueTable QScrollBar::sub-line:vertical {
+    border: none;
+    background: none;
+    height: 0;
+}
+
+#modernRevenueTable QScrollBar:horizontal {
+    background: #F8F9FA;
+    height: 14px;
+    border-radius: 7px;
+    margin: 0;
+}
+
+#modernRevenueTable QScrollBar::handle:horizontal {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #BDC3C7, stop:1 #95A5A6);
+    border-radius: 7px;
+    min-width: 30px;
+}
+
+#modernRevenueTable QScrollBar::handle:horizontal:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #3498DB, stop:1 #2980B9);
+}
+
+/* === ANIMATIONS ET EFFETS === */
+QWidget {
+    selection-background-color: #3498DB;
+    selection-color: white;
+}
+
+QToolTip {
+    background: #2C3E50;
+    color: white;
+    border: 1px solid #34495E;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+}

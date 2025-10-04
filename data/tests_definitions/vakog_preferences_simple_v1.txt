@@ -1,0 +1,58 @@
+{
+    "test_id": "vakog_preferences_simple_v1",
+    "test_name": "Test de Préférences Sensorielles VAK",
+    "version": "1.0",
+    "description": "Identifie votre canal sensoriel préférentiel (Visuel, Auditif, Kinesthésique) dans l'apprentissage et la communication.",
+    "instructions": "Pour chaque situation, choisissez l'affirmation qui vous décrit le mieux.",
+    "domain": "PNL",
+    "test_type": "typology",
+    "result_metadata": {
+        "scales": [
+            {"id": "V", "name": "Visuel"},
+            {"id": "A", "name": "Auditif"},
+            {"id": "K", "name": "Kinesthésique"}
+        ]
+    },
+    "questions": [
+        {
+            "question_id": "vak_q1",
+            "text": "Lorsque j'utilise un nouvel équipement, généralement :",
+            "question_type": "multiple_choice_single",
+            "options": [
+                {"option_id": "q1a", "text": "Je lis d'abord les instructions.", "score_impact": {"category": "V", "points": 1}},
+                {"option_id": "q1b", "text": "J'écoute une explication de quelqu'un.", "score_impact": {"category": "A", "points": 1}},
+                {"option_id": "q1c", "text": "Je me lance et j'essaie, je comprends en l'utilisant.", "score_impact": {"category": "K", "points": 1}}
+            ]
+        },
+        {
+            "question_id": "vak_q2",
+            "text": "Pour me détendre, je préfère :",
+            "question_type": "multiple_choice_single",
+            "options": [
+                {"option_id": "q2a", "text": "Regarder un film ou une série.", "score_impact": {"category": "V", "points": 1}},
+                {"option_id": "q2b", "text": "Écouter de la musique ou un podcast.", "score_impact": {"category": "A", "points": 1}},
+                {"option_id": "q2c", "text": "Faire une activité physique ou manuelle.", "score_impact": {"category": "K", "points": 1}}
+            ]
+        },
+        {
+            "question_id": "vak_q3",
+            "text": "Lors d'une conversation importante, ce qui retient le plus mon attention est :",
+            "question_type": "multiple_choice_single",
+            "options": [
+                {"option_id": "q3a", "text": "Les expressions faciales de mon interlocuteur.", "score_impact": {"category": "V", "points": 1}},
+                {"option_id": "q3b", "text": "Le ton de sa voix et le choix de ses mots.", "score_impact": {"category": "A", "points": 1}},
+                {"option_id": "q3c", "text": "Le sentiment général et l'énergie qui se dégage.", "score_impact": {"category": "K", "points": 1}}
+            ]
+        },
+        {
+            "question_id": "vak_q4",
+            "text": "Pour me souvenir d'une information, j'ai tendance à :",
+            "question_type": "multiple_choice_single",
+            "options": [
+                {"option_id": "q4a", "text": "La visualiser mentalement.", "score_impact": {"category": "V", "points": 1}},
+                {"option_id": "q4b", "text": "Me la répéter à voix haute ou dans ma tête.", "score_impact": {"category": "A", "points": 1}},
+                {"option_id": "q4c", "text": "L'écrire ou la manipuler physiquement.", "score_impact": {"category": "K", "points": 1}}
+            ]
+        }
+    ]
+}

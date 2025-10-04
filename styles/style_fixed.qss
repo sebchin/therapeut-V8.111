@@ -1,0 +1,310 @@
+/* Style QSS Moderne pour Thérapeute V8.1.1 */
+/* Version corrigée et compatible Qt */
+
+/* === STYLES GÉNÉRAUX === */
+QMainWindow {
+    background-color: #F5F5F5;
+    color: #2C3E50;
+}
+
+QWidget {
+    background-color: #FFFFFF;
+    color: #2C3E50;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 11px;
+}
+
+/* === BOUTONS PRINCIPAUX === */
+QPushButton {
+    background-color: #3498DB;
+    color: #FFFFFF;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 12px;
+    min-width: 80px;
+    min-height: 30px;
+}
+
+QPushButton:hover {
+    background-color: #2980B9;
+}
+
+QPushButton:pressed {
+    background-color: #21618C;
+}
+
+QPushButton:disabled {
+    background-color: #BDC3C7;
+    color: #7F8C8D;
+}
+
+/* === BOUTONS AVEC CLASSES === */
+QPushButton[styleClass="primary"] {
+    background-color: #3498DB;
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 13px;
+    min-width: 100px;
+}
+
+QPushButton[styleClass="primary"]:hover {
+    background-color: #2980B9;
+}
+
+QPushButton[styleClass="secondary"] {
+    background-color: #95A5A6;
+    color: #FFFFFF;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: normal;
+    font-size: 12px;
+}
+
+QPushButton[styleClass="secondary"]:hover {
+    background-color: #7F8C8D;
+}
+
+QPushButton[styleClass="success"] {
+    background-color: #27AE60;
+    color: #FFFFFF;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+QPushButton[styleClass="success"]:hover {
+    background-color: #229954;
+}
+
+QPushButton[styleClass="danger"] {
+    background-color: #E74C3C;
+    color: #FFFFFF;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+QPushButton[styleClass="danger"]:hover {
+    background-color: #C0392B;
+}
+
+/* === TABLEAUX === */
+QTableWidget {
+    background-color: #FFFFFF;
+    border: 1px solid #D5DBDB;
+    border-radius: 4px;
+    gridline-color: #EAEDED;
+    selection-background-color: #EBF5FF;
+    alternate-background-color: #F8F9FA;
+}
+
+QTableWidget::item {
+    padding: 8px;
+    border: none;
+}
+
+QTableWidget::item:selected {
+    background-color: #3498DB;
+    color: #FFFFFF;
+}
+
+QHeaderView::section {
+    background-color: #34495E;
+    color: #FFFFFF;
+    padding: 8px;
+    border: none;
+    font-weight: bold;
+}
+
+/* === ONGLETS === */
+QTabWidget::pane {
+    border: 1px solid #D5DBDB;
+    background-color: #FFFFFF;
+    border-radius: 4px;
+}
+
+QTabBar::tab {
+    background-color: #ECF0F1;
+    color: #2C3E50;
+    padding: 8px 16px;
+    margin-right: 2px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+
+QTabBar::tab:selected {
+    background-color: #3498DB;
+    color: #FFFFFF;
+}
+
+QTabBar::tab:hover {
+    background-color: #D6EAF8;
+}
+
+/* === CHAMPS DE SAISIE === */
+QLineEdit {
+    background-color: #FFFFFF;
+    border: 2px solid #D5DBDB;
+    border-radius: 4px;
+    padding: 6px;
+    font-size: 12px;
+}
+
+QLineEdit:focus {
+    border-color: #3498DB;
+}
+
+QTextEdit {
+    background-color: #FFFFFF;
+    border: 2px solid #D5DBDB;
+    border-radius: 4px;
+    padding: 6px;
+    font-size: 12px;
+}
+
+QTextEdit:focus {
+    border-color: #3498DB;
+}
+
+/* === LISTES DÉROULANTES === */
+QComboBox {
+    background-color: #FFFFFF;
+    border: 2px solid #D5DBDB;
+    border-radius: 4px;
+    padding: 6px;
+    min-width: 100px;
+}
+
+QComboBox:hover {
+    border-color: #3498DB;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 20px;
+}
+
+QComboBox::down-arrow {
+    width: 12px;
+    height: 12px;
+}
+
+/* === BARRE DE STATUT === */
+QStatusBar {
+    background-color: #34495E;
+    color: #FFFFFF;
+    border: none;
+    padding: 4px;
+}
+
+/* === LABELS === */
+QLabel {
+    color: #2C3E50;
+    font-size: 12px;
+}
+
+QLabel[styleClass="title"] {
+    color: #34495E;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+QLabel[styleClass="subtitle"] {
+    color: #7F8C8D;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+/* === GROUPBOX === */
+QGroupBox {
+    color: #34495E;
+    font-weight: bold;
+    font-size: 13px;
+    border: 2px solid #D5DBDB;
+    border-radius: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 8px 0 8px;
+}
+
+/* === SCROLLBARS === */
+QScrollBar:vertical {
+    background-color: #F8F9FA;
+    width: 12px;
+    border-radius: 6px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #BDC3C7;
+    border-radius: 6px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #95A5A6;
+}
+
+/* === MENUS === */
+QMenuBar {
+    background-color: #34495E;
+    color: #FFFFFF;
+    padding: 4px;
+}
+
+QMenuBar::item {
+    background-color: transparent;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+QMenuBar::item:selected {
+    background-color: #3498DB;
+}
+
+QMenu {
+    background-color: #FFFFFF;
+    border: 1px solid #D5DBDB;
+    border-radius: 4px;
+    padding: 4px;
+}
+
+QMenu::item {
+    background-color: transparent;
+    padding: 6px 16px;
+    border-radius: 4px;
+}
+
+QMenu::item:selected {
+    background-color: #3498DB;
+    color: #FFFFFF;
+}
+
+/* === STYLES SPÉCIAUX POUR L'APPLICATION === */
+QWidget#MainWindow {
+    background-color: #F5F5F5;
+}
+
+QTableWidget#ClientTable {
+    border: 2px solid #3498DB;
+}
+
+QTableWidget#AppointmentTable {
+    border: 2px solid #27AE60;
+}
+
+QTableWidget#ServiceTable {
+    border: 2px solid #8E44AD;
+}

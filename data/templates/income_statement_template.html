@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Compte de Résultat {{ year }}</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 20px; 
+            color: #333;
+        }
+        .container { 
+            max-width: 800px; 
+            margin: auto; 
+        }
+        h1 { 
+            text-align: center; 
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        th, td { 
+            border: 1px solid #ddd; 
+            padding: 12px; 
+            text-align: left; 
+        }
+        th { 
+            background-color: #f8f9fa; 
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .total { 
+            font-weight: bold; 
+            background-color: #e8f4f8;
+        }
+        .positive {
+            color: #27ae60;
+        }
+        .negative {
+            color: #e74c3c;
+        }
+        .amount {
+            text-align: right;
+        }
+        .header-info {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Compte de Résultat {{ year }}</h1>
+        
+        <div class="header-info">
+            <p>Période : 1er janvier {{ year }} au 31 décembre {{ year }}</p>
+            <p>Régime : Micro-entreprise (Auto-entrepreneur)</p>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Catégorie</th>
+                    <th class="amount">Montant (€)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Chiffre d'affaires</strong></td>
+                    <td class="amount positive">{{ "%.2f"|format(revenue) }}</td>
+                </tr>
+                <tr>
+                    <td>&nbsp;&nbsp;Cotisations URSSAF</td>
+                    <td class="amount negative">-{{ "%.2f"|format(social_contributions) }}</td>
+                </tr>
+                <tr>
+                    <td>&nbsp;&nbsp;Autres dépenses</td>
+                    <td class="amount negative">-{{ "%.2f"|format(expenses) }}</td>
+                </tr>
+                <tr class="total">
+                    <td><strong>Résultat net</strong></td>
+                    <td class="amount {% if net_income >= 0 %}positive{% else %}negative{% endif %}">
+                        {{ "%.2f"|format(net_income) }}
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div style="margin-top: 30px; padding: 15px; background-color: #f8f9fa; border-left: 4px solid #3498db;">
+            <h3>Analyse</h3>
+            <p><strong>Chiffre d'affaires :</strong> {{ "%.2f"|format(revenue) }} €</p>
+            <p><strong>Charges totales :</strong> {{ "%.2f"|format(social_contributions + expenses) }} €</p>
+            <p><strong>Marge nette :</strong> 
+                {% if revenue > 0 %}
+                    {{ "%.1f"|format((net_income / revenue) * 100) }}%
+                {% else %}
+                    0.0%
+                {% endif %}
+            </p>
+        </div>
+        
+        <div style="margin-top: 20px; text-align: center; color: #7f8c8d; font-size: 12px;">
+            <p>Document généré le {{ "now"|strftime("%d/%m/%Y à %H:%M") }}</p>
+        </div>
+    </div>
+</body>
+</html>

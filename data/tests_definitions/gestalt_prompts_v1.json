@@ -1,0 +1,48 @@
+{
+    "test_id": "gestalt_experiential_prompts_v1",
+    "test_name": "Exploration Gestaltiste (Ici et Maintenant)",
+    "version": "1.0",
+    "description": "Série de questions et d'amorces pour faciliter la prise de conscience et l'exploration de l'expérience présente.",
+    "instructions": "Prenez un moment pour chaque question. Répondez de manière aussi honnête et complète que possible en vous concentrant sur votre expérience actuelle.",
+    "domain": "Gestalt",
+    "test_type": "qualitative_prompts_categorized",
+    "result_metadata": {
+        "categories": [
+            {"id": "awareness_body", "name": "Conscience Corporelle"},
+            {"id": "awareness_emotion", "name": "Conscience Émotionnelle"},
+            {"id": "awareness_env", "name": "Contact avec l'Environnement"}
+        ]
+    },
+    "questions": [
+        {
+            "question_id": "gestalt_q1",
+            "text": "En ce moment précis, de quoi êtes-vous conscient dans votre corps ? Y a-t-il des tensions, des zones de confort ou d'inconfort ?",
+            "question_type": "open_ended_text",
+            "category_tag": "awareness_body"
+        },
+        {
+            "question_id": "gestalt_q2",
+            "text": "Quelle émotion est la plus présente pour vous, ici et maintenant ? Si cette émotion avait une couleur ou une forme, quelle serait-elle ?",
+            "question_type": "open_ended_text",
+            "category_tag": "awareness_emotion"
+        },
+        {
+            "question_id": "gestalt_q3",
+            "text": "Sans bouger, portez votre attention sur les sons autour de vous. Qu'entendez-vous ?",
+            "question_type": "open_ended_text",
+            "category_tag": "awareness_env"
+        },
+        {
+            "question_id": "gestalt_q4",
+            "text": "Si vous pouviez donner une voix à la sensation que vous ressentez dans votre corps, que dirait-elle ?",
+            "question_type": "open_ended_text",
+            "category_tag": "awareness_body"
+        },
+        {
+            "question_id": "gestalt_q5",
+            "text": "Y a-t-il une pensée ou une préoccupation récurrente en ce moment ? Qu'est-ce que cela vous fait de l'observer, sans la juger ?",
+            "question_type": "open_ended_text",
+            "category_tag": "awareness_emotion"
+        }
+    ]
+}

@@ -1,0 +1,43 @@
+{
+    "test_id": "limiting_beliefs_explorer_v1",
+    "test_name": "Explorateur de Croyances Limitantes",
+    "version": "1.0",
+    "description": "Un outil pour identifier, analyser et commencer à transformer les croyances qui peuvent vous freiner.",
+    "instructions": "Suivez les étapes pour explorer une croyance limitante. Soyez honnête et ouvert(e) dans vos réflexions.",
+    "domain": "Cognitif/Comportemental",
+    "test_type": "qualitative_guided_reflection",
+    "result_metadata": {
+        "stages": [
+            {"id": "stage1", "name": "Étape 1 : Situation Problématique"},
+            {"id": "stage2", "name": "Étape 2 : Identification de la Croyance"},
+            {"id": "stage3", "name": "Étape 3 : Analyse des Conséquences"},
+            {"id": "stage4", "name": "Étape 4 : Remise en Question et Reformulation"}
+        ]
+    },
+    "questions": [
+        {
+            "question_id": "belief_q1",
+            "text": "Pensez à une situation récente ou récurrente qui vous a causé de la frustration, de la tristesse ou de l'anxiété. Décrivez-la brièvement.",
+            "question_type": "open_ended_text",
+            "category_tag": "stage1"
+        },
+        {
+            "question_id": "belief_q2",
+            "text": "Quelle pensée ou croyance sur vous-même, les autres ou le monde est activée dans cette situation ? (Ex: 'Je ne suis pas assez bon', 'Je dois toujours faire plaisir aux autres', 'Le monde est dangereux').",
+            "question_type": "open_ended_text",
+            "category_tag": "stage2"
+        },
+        {
+            "question_id": "belief_q3",
+            "text": "Quelles sont les conséquences de croire à cette pensée ? Comment influence-t-elle vos émotions, vos décisions et vos actions ?",
+            "question_type": "open_ended_text",
+            "category_tag": "stage3"
+        },
+        {
+            "question_id": "belief_q4",
+            "text": "Cette croyance est-elle 100% vraie, tout le temps ? Trouvez une preuve qu'elle pourrait ne pas être totalement vraie. Comment pourriez-vous reformuler cette croyance de manière plus aidante et nuancée ?",
+            "question_type": "open_ended_text",
+            "category_tag": "stage4"
+        }
+    ]
+}

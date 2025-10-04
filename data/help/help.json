@@ -1,0 +1,32 @@
+{
+    "sections": {
+        "onboarding": {
+            "text": "Bienvenue dans Gestionnaire Thérapeute V6 ! Suivez ces étapes pour démarrer :\n1. Configurez vos informations (nom, SIRET) dans l'onglet Paramètres.\n2. Ajoutez un client dans l'onglet Clients.\n3. Créez une facture dans l'onglet Factures.\n4. Saisissez vos cotisations URSSAF dans l'onglet Cabinet."
+        },
+        "clients": {
+            "text": "Pour ajouter un client :\n1. Cliquez sur 'Nouveau Client'.\n2. Remplissez les champs (nom, email, adresse).\n3. Cliquez sur 'Sauvegarder'.\nPour archiver un client : Faites un clic droit sur le client et sélectionnez 'Archiver'."
+        },
+        "factures": {
+            "text": "Pour générer une facture :\n1. Sélectionnez un client dans l'onglet Factures.\n2. Cliquez sur 'Ajouter Item' pour inclure une prestation.\n3. Validez la facture et envoyez-la par email via le bouton 'Envoyer'."
+        },
+        "cabinet": {
+            "text": "L'onglet Cabinet permet de :\n- Gérer les prestations (ajout, modification).\n- Saisir les cotisations URSSAF.\n- Générer des rapports (CA, compte de résultat, bilan).\nPour calculer le chiffre d'affaires : Allez dans Rapports > Chiffre d'Affaires."
+        }
+    },
+    "faq": [
+        {
+            "q": "Comment calculer mes cotisations URSSAF ?",
+            "a": "Dans l'onglet Cabinet, saisissez vos cotisations dans le formulaire 'Cotisations URSSAF'. Utilisez 'Rapport Annuel' pour estimer les cotisations basées sur le CA."
+        },
+        {
+            "q": "Comment exporter un rapport comptable ?",
+            "a": "Dans l'onglet Cabinet, cliquez sur 'Générer Rapports' pour créer un fichier CSV ou PDF (CA, compte de résultat, bilan)."
+        },
+        {
+            "q": "Comment ajouter une dépense ?",
+            "a": "Dans l'onglet Cabinet, utilisez le formulaire 'Dépenses' pour entrer la description, le montant, la date, et la catégorie."
+        }
+    ]
+}
+
+

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport de Test - {{ test_name }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1, h2, h3 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h1 { text-align: center; }
+        .header-info { display: flex; justify-content: space-between; margin-bottom: 30px; font-size: 1.1em; }
+        .chart-container { text-align: center; margin: 40px 0; }
+        .chart-container img { max-width: 100%; height: auto; border-radius: 5px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .qualitative-results blockquote { background-color: #ecf0f1; border-left: 5px solid #3498db; margin: 20px 0; padding: 15px; border-radius: 5px; }
+        .qualitative-results h3 { border-bottom: none; font-size: 1.2em; color: #34495e; }
+        .footer { text-align: center; margin-top: 40px; font-size: 0.9em; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Rapport de Test Psychométrique</h1>
+        <div class="header-info">
+            <span><strong>Client :</strong> {{ client_name }}</span>
+            <span><strong>Date :</strong> {{ test_date }}</span>
+        </div>
+        <h2>{{ test_name }}</h2>
+        <p><em>{{ test_description }}</em></p>
+
+        {% if results.type == 'quantitative' and results.charts %}
+            {% for chart_title, chart_data in results.charts.items() %}
+            <div class="chart-container">
+                <h3>{{ chart_title }}</h3>
+                <img src="data:image/png;base64,{{ chart_data }}" alt="{{ chart_title }}">
+            </div>
+            {% endfor %}
+        {% elif results.type == 'qualitative' and results.responses %}
+            <div class="qualitative-results">
+                <h2>Réponses Détaillées</h2>
+                {% for response in results.responses %}
+                <div>
+                    <h3>{{ response.question }}</h3>
+                    <blockquote>{{ response.answer | nl2br }}</blockquote>
+                </div>
+                {% endfor %}
+            </div>
+        {% elif results.type == 'typology' and results.summary %}
+             <div class="qualitative-results">
+                <h2>Profil Typologique</h2>
+                <h3>Votre type est : <strong>{{ results.summary.type }}</strong></h3>
+                <p>{{ results.summary.description }}</p>
+             </div>
+        {% else %}
+            <p>Aucun résultat à afficher pour ce test.</p>
+        {% endif %}
+
+        <div class="footer">
+            Rapport généré par le Gestionnaire Thérapeute V7
+        </div>
+    </div>
+</body>
+</html>
