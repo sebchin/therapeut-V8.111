@@ -1,0 +1,103 @@
+# Plan de Développement Détaillé : Migration vers Electron/React
+
+## 1. Objectifs et Vision du Projet
+
+L'objectif principal est de faire évoluer l'application "Thérapeute" d'une version de bureau Python/PyQt5 vers une application V9 moderne, multi-plateforme (Windows et macOS), stable, performante et ergonomique.
+
+**Piliers de la Vision V9 :**
+*   **Stabilité et Fiabilité :** L'application doit être robuste, avec une gestion des erreurs irréprochable, en particulier pour les calculs financiers et la gestion des données patient.
+*   **Ergonomie et Interface Moderne :** L'expérience utilisateur doit être intuitive, agréable et efficace. L'interface sera épurée, en s'inspirant des standards actuels.
+*   **Performance :** L'application doit être réactive, même avec une grande quantité de données.
+*   **Maintenabilité et Évolutivité :** Le code doit être propre, modulaire et bien documenté pour faciliter les futures évolutions.
+
+## 2. Architecture Technique (Stack Technologique)
+
+*   **Framework Applicatif : Electron**
+    *   **Raison :** Permet de construire une application de bureau unique pour Windows et macOS à partir d'une seule base de code web (HTML, CSS, JavaScript/TypeScript). C'est une technologie mature et largement éprouvée.
+*   **Framework d'Interface : React**
+    *   **Raison :** Idéal pour construire des interfaces utilisateur complexes et réactives de manière modulaire grâce à son approche par composants. Son vaste écosystème nous donnera accès à de nombreuses bibliothèques (calendriers, graphiques, etc.).
+*   **Langage de Programmation : TypeScript**
+    *   **Raison :** Apporte la sécurité du typage statique au JavaScript. C'est un choix crucial pour un projet de cette taille, garantissant un code plus robuste, plus facile à maintenir et à faire évoluer.
+*   **Base de Données : SQLite**
+    *   **Raison :** Nous conservons SQLite pour sa simplicité et sa performance. Elle est stockée dans un unique fichier, ce qui facilite la portabilité et la migration des données. Nous utiliserons la bibliothèque `better-sqlite3` en Node.js pour des performances optimales.
+*   **Communication Inter-Processus (IPC) :**
+    *   **Raison :** La communication entre l'interface (processus "renderer") et la logique de fond (processus "main") se fera de manière sécurisée via le `contextBridge` d'Electron. Cela garantit que la logique de l'interface ne peut pas accéder directement à la logique de fond ou au système de fichiers, renforçant la sécurité.
+
+## 3. Plan de Développement Détaillé
+
+### Phase 1 : Fondations et Base de Données (1-2 semaines)
+
+1.  **Initialisation du Projet :**
+    *   Mise en place manuelle de la structure du projet : `package.json`, `webpack.config.js`, `tsconfig.json`, `.gitignore`.
+    *   Installation des dépendances clés : `electron`, `react`, `react-dom`, `typescript`, `webpack`.
+2.  **Création d'une Fenêtre Vide :**
+    *   Écrire le code minimal dans `main.ts` (processus principal) pour ouvrir une fenêtre Electron vide.
+    *   Écrire le code minimal dans `renderer.ts` (processus de rendu) pour monter un composant React simple ("Hello World").
+    *   **Objectif :** Valider que la chaîne de compilation et d'exécution fonctionne.
+3.  **Module de Base de Données (`database.ts`) :**
+    *   Créer une classe `DatabaseManager` pour gérer la connexion à la base de données SQLite.
+    *   Traduire le schéma complet de la base de données Python en instructions `CREATE TABLE` en SQL.
+    *   Implémenter une méthode `init()` qui crée toutes les tables si elles n'existent pas.
+4.  **Implémentation des Accès aux Données (CRUD) :**
+    *   Développer les fonctions de base pour chaque table (ex: `addClient`, `getClientById`, `getAllClients`, etc.).
+    *   Mettre en place la communication IPC pour permettre à l'interface d'appeler ces fonctions de manière sécurisée.
+
+### Phase 2 : Développement des Modules Centraux (3-4 semaines)
+
+5.  **Gestion des Clients et Dossiers :**
+    *   **UI (React) :**
+        *   Créer un composant `ClientList` pour afficher la liste des clients (actifs/archivés).
+        *   Créer un composant `ClientDetails` pour afficher toutes les informations d'un client sélectionné (infos, historique, factures, objectifs).
+        *   Créer un composant `ClientForm` (utilisé dans un modal) pour ajouter ou modifier un client.
+    *   **Logique :**
+        *   Connecter les composants à la base de données via l'IPC.
+        *   Implémenter la recherche et le filtrage dans la liste des clients.
+6.  **Gestion du Cabinet et de l'Agenda :**
+    *   **UI (React) :**
+        *   Intégrer une bibliothèque de calendrier robuste comme `react-big-calendar`.
+        *   Le calendrier affichera les rendez-vous clients et les événements personnels du thérapeute (avec des couleurs distinctes).
+        *   Créer des modaux pour créer/modifier des rendez-vous.
+    *   **Logique :**
+        *   Implémenter le "drag and drop" pour déplacer et redimensionner les rendez-vous.
+        *   Gérer les conflits d'horaires.
+        *   Développer l'interface de gestion des "Prestations" (services).
+
+### Phase 3 : Modules Avancés et Améliorations (3-4 semaines)
+
+7.  **Gestion Financière :**
+    *   **UI (React) :**
+        *   Créer une vue "Livre des Recettes" sous forme de tableau détaillé.
+        *   Créer une interface pour la gestion des dépenses, avec des modèles récurrents.
+        *   Développer un tableau de bord financier avec des graphiques (`recharts`) montrant l'évolution du CA, la répartition des dépenses, etc.
+    *   **Robustesse des Calculs :**
+        *   **Toute la logique financière (calcul de totaux, statistiques, prévisions de charges) sera implémentée en TypeScript dans le processus principal (backend).**
+        *   Mettre en place des tests unitaires (avec `Jest`) pour valider chaque fonction de calcul et garantir l'exactitude des résultats.
+8.  **Notes de Séance et Tests Psychologiques :**
+    *   **UI (React) :**
+        *   Créer un éditeur de notes de séance qui génère dynamiquement des champs de formulaire à partir des modèles JSON stockés en base de données.
+        *   Développer une interface de type "wizard" pour guider le thérapeute lors de la passation d'un test.
+        *   Créer une vue de résultats de test claire et visuelle.
+
+### Phase 4 : Nouvelles Fonctionnalités et Finitions (2-3 semaines)
+
+9.  **Impressions et Exports (PDF/Word) :**
+    *   Développer un service dans le processus principal qui utilise des bibliothèques comme `pdf-lib` et `docx` pour générer les documents.
+    *   L'interface enverra les données nécessaires (infos client, facture, etc.) au service, qui générera le fichier et l'enregistrera dans le dossier du client.
+10. **Gestion des E-mails :**
+    *   Créer une page de configuration SMTP dédiée et sécurisée (mots de passe chiffrés).
+    *   Utiliser `nodemailer` dans le processus principal pour envoyer les e-mails de confirmation et de rappel en arrière-plan, afin de ne jamais bloquer l'interface.
+11. **Aide et Prise en Main :**
+    *   Implémenter un menu contextuel (clic droit) sur les titres de section pour ouvrir une aide.
+    *   Développer un composant "Tour du Logiciel" (avec une bibliothèque comme `react-joyride`) pour guider les nouveaux utilisateurs.
+
+### Phase 5 : Tests, Finalisation et Déploiement (1-2 semaines)
+
+12. **Tests et Assurance Qualité :**
+    *   Effectuer des tests manuels complets sur Windows et macOS.
+    *   Écrire des tests d'intégration (avec `Playwright` ou `Spectron`) pour simuler des parcours utilisateurs complets.
+13. **Compilation et Packaging :**
+    *   Utiliser `electron-builder` ou `electron-forge` pour créer les installeurs natifs (`.exe` pour Windows, `.dmg` pour macOS).
+14. **Migration des Données :**
+    *   Fournir un script autonome qui pourra être exécuté une seule fois pour migrer les données de l'ancienne base de données Python vers la nouvelle.
+
+Ce plan structuré et itératif garantit que chaque partie de l'application est construite sur une base solide, avec un accent constant sur la qualité, la performance et l'ergonomie.

@@ -1,0 +1,13 @@
+{
+  "name": "therapeute-ng",
+  "version": "1.0.0",
+  "description": "Application de gestion pour thérapeutes (V9)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "Jules",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}
